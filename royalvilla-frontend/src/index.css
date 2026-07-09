@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-ink-950: #0d1f1a;
+  --color-ink-900: #14302a;
+  --color-ink-800: #1c4038;
+  --color-ink-700: #275248;
+
+  --color-parchment-50: #fdfbf6;
+  --color-parchment-100: #f6f1e7;
+  --color-parchment-200: #ede5d3;
+  --color-parchment-300: #e4dabf;
+
+  --color-brass-400: #cba066;
+  --color-brass-500: #b98b4e;
+  --color-brass-600: #9c7440;
+
+  --color-clay-500: #a24e3a;
+  --color-clay-600: #8a4030;
+
+  --color-char-900: #23241f;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-parchment-100);
+  color: var(--color-char-900);
+  font-family: var(--font-body);
+}
+
+::selection {
+  background-color: var(--color-brass-400);
+  color: var(--color-ink-950);
+}
+
+/* Perforated "stay ticket" signature element */
+.ticket-notch {
+  position: relative;
+}
+.ticket-notch::before,
+.ticket-notch::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 24px;
+  height: 24px;
+  background: var(--color-parchment-100);
+  border-radius: 9999px;
+  transform: translateY(-50%);
+}
+.ticket-notch::before {
+  left: -12px;
+}
+.ticket-notch::after {
+  right: -12px;
+}
+
+.ticket-divider {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--color-ink-800) 0,
+    var(--color-ink-800) 6px,
+    transparent 6px,
+    transparent 14px
+  );
+  width: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
